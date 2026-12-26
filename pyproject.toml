@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dst-conv"
+version = "1.0.0"
+description = "Dempster-Shafer evidence combination as fixed-kernel convolutional networks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Han Lam", email = "hanlam@jaist.ac.jp" }]
+keywords = ["dempster-shafer", "belief functions", "evidence combination", "information fusion", "pytorch"]
+dependencies = ["torch>=1.12", "numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Repository = "https://github.com/immaturehaan/dst-as-cnn"
+
+[tool.setuptools]
+packages = ["dst_conv"]
