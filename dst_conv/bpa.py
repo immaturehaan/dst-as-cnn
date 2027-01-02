@@ -41,7 +41,7 @@ def probs_to_bpa(probs: torch.Tensor, alpha: float | torch.Tensor = 0.9) -> torc
     m = probs.new_zeros(B, 1 << N)
     idx = torch.tensor([1 << i for i in range(N)], device=probs.device)
     m[:, idx] = sing
-    m[:, -1] = 1.0 - sing.sum(dim=1)
+    m[:, -1] += 1.0 - sing.sum(dim=1) # add, don't assign: for N = 1 the only singleton is Omega itself (index 1)
     return m
 
 
